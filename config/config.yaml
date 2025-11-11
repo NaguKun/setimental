@@ -1,0 +1,51 @@
+database:
+  sqlite_path: "./data/sentiment.db"
+  redis:
+    host: "localhost"
+    port: 6379
+    db: 0
+    decode_responses: true
+
+model:
+  name: "vinai/phobert-base-v2"
+  checkpoint_path: "./data/models/sentiment_model"
+  max_length: 256
+  num_labels: 3  # positive, neutral, negative
+  batch_size: 16
+  learning_rate: 2.0e-5
+  epochs: 5
+
+preprocessing:
+  remove_urls: true
+  remove_mentions: true
+  remove_hashtags: false
+  remove_emoji: false
+  lowercase: true
+  remove_special_chars: true
+
+sentiment:
+  labels:
+    0: "negative"
+    1: "neutral"
+    2: "positive"
+  threshold:
+    low: 0.4
+    high: 0.6
+
+crawling:
+  interval: 300  # seconds
+  max_posts_per_keyword: 100
+  sources:
+    - youtube
+    - twitter
+    - facebook
+
+dashboard:
+  title: "Vietnamese Sentiment Analysis Dashboard"
+  port: 8501
+  refresh_interval: 60
+  chart_types:
+    - line
+    - bar
+    - pie
+    - wordcloud
